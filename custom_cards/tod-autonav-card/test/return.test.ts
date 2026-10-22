@@ -1,5 +1,11 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { ReturnTimer, returnPath, parseReturnAfter, type HassLike } from "../src/tod-autonav-card";
+import {
+  ReturnTimer,
+  returnPath,
+  isHomePath,
+  shouldReturnHome,
+  type HassLike,
+} from "../src/tod-autonav-card";
 
 function hass(period: string): HassLike {
   return { states: { "sensor.kitchen_time_of_day": { state: period } } };
@@ -11,25 +17,55 @@ describe("returnPath", () => {
   });
 
   it("falls back to the dashboard root when the sensor is unusable", () => {
-    // The root lands on the first time view; never strand the panel on Lists.
+    // The root lands on the first time view; never strand the panel elsewhere.
     expect(returnPath(hass("unavailable"), "/kitchen-snapshot")).toBe("/kitchen-snapshot");
     expect(returnPath(undefined, "/kitchen-snapshot")).toBe("/kitchen-snapshot");
   });
 });
 
-describe("parseReturnAfter", () => {
-  it("defaults to 120 seconds", () => {
-    expect(parseReturnAfter(undefined)).toBe(120);
+describe("isHomePath", () => {
+  it("counts the three time views and the dashboard root as home", () => {
+    for (const p of [
+      "/kitchen-snapshot",
+      "/kitchen-snapshot/",
+      "/kitchen-snapshot/morning",
+      "/kitchen-snapshot/afternoon",
+      "/kitchen-snapshot/evening",
+    ]) {
+      expect(isHomePath(p), p).toBe(true);
+    }
   });
 
-  it("accepts a positive number of seconds", () => {
-    expect(parseReturnAfter(45)).toBe(45);
+  it("treats every other page as away", () => {
+    for (const p of [
+      "/kitchen-snapshot/schedule",
+      "/kitchen-snapshot/lists",
+      "/cod-chores",
+      "/cod-chores/0",
+      "/map",
+      "/config/dashboard",
+      "/kitchen-snapshot-other/morning",
+    ]) {
+      expect(isHomePath(p), p).toBe(false);
+    }
+  });
+});
+
+describe("shouldReturnHome", () => {
+  it("returns the panel user from an away page", () => {
+    expect(shouldReturnHome("Panel", "/cod-chores")).toBe(true);
   });
 
-  it("rejects zero, negatives and non-numbers", () => {
-    expect(() => parseReturnAfter(0)).toThrow();
-    expect(() => parseReturnAfter(-5)).toThrow();
-    expect(() => parseReturnAfter("2m")).toThrow();
+  it("leaves the panel user alone at home", () => {
+    expect(shouldReturnHome("Panel", "/kitchen-snapshot/evening")).toBe(false);
+  });
+
+  it("never moves any other user — phones and laptops browse freely", () => {
+    expect(shouldReturnHome("KitchenCom", "/cod-chores")).toBe(false);
+  });
+
+  it("does nothing while the user is not known yet", () => {
+    expect(shouldReturnHome(undefined, "/cod-chores")).toBe(false);
   });
 });
 
