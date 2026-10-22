@@ -18,8 +18,8 @@ Both need home network (GSU VPN **off**) + Garrett at the panel. Gate first:
    (search `### Task 17`). Step 5 was never started: Garrett diverted to item 1. Then Step 6
    (record + commit). Detail: §4e "Task 17".
 
-**Branch is 3 commits AHEAD of origin and NOT pushed** (Garrett did not ask for a push this
-session). Check with `git rev-list --left-right --count origin/feat/time-of-day-layouts...HEAD`;
+**Branch is AHEAD of origin and NOT pushed** (Garrett did not ask for a push this session;
+the count is deliberately not frozen here — it counts the commits it lives in). Check with `git rev-list --left-right --count origin/feat/time-of-day-layouts...HEAD`;
 `git push` when he okays it.
 
 **Live resource versions on the Pi now:** `screensaver-card.js?v=13`, `panel-tools-card.js?v=2`,
