@@ -1,5 +1,37 @@
 # COLD OPEN — `feat/time-of-day-layouts`
 
+## ▶ START HERE (refreshed 2026-10-22 ~09:40)
+
+**Two things are DEPLOYED on the Pi but NOT yet confirmed by a human at the panel.**
+Both need home network (GSU VPN **off**) + Garrett at the panel. Gate first:
+`route -n get default | grep gateway` → `192.168.1.254` = home; then
+`nc -z -G 6 192.168.1.234 22 && echo "PI UP" || echo "PI DOWN"`.
+
+1. **Return-home watchdog (`1e95be4`, NEW today, Garrett's ask).** From ANY page that is not
+   Morning/Afternoon/Evening — Schedule, Lists, the ChoreOps **Chores** dashboard
+   (`/cod-chores`), Map, Settings — the panel goes back to the current time view after
+   **2 min untouched**, and the screensaver takes it from there. **First check tomorrow:** tap
+   Chores, leave it, expect the time view within ~2 min; repeat from Lists. Detail: §4f.
+2. **Phase B sleep mode (plan Task 17).** Steps 1–4 DONE today (deploy + cache clear, below).
+   **Resume at Task 17 Step 5** — the panel walkthrough — in
+   `/Users/jdehart1/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-10-21-sleep-settings-photos.md`
+   (search `### Task 17`). Step 5 was never started: Garrett diverted to item 1. Then Step 6
+   (record + commit). Detail: §4e "Task 17".
+
+**Branch is 3 commits AHEAD of origin and NOT pushed** (Garrett did not ask for a push this
+session). Check with `git rev-list --left-right --count origin/feat/time-of-day-layouts...HEAD`;
+`git push` when he okays it.
+
+**Live resource versions on the Pi now:** `screensaver-card.js?v=13`, `panel-tools-card.js?v=2`,
+`tod-autonav-card.js?v=3`, `shopping-card.js?v=1787075910`. Verify:
+`ssh kitchencom 'sudo grep -o "[a-z-]*card.js?v=[0-9]*" /home/garrettdehart/homeassistant/.storage/lovelace_resources'`
+
+**Live helper state after the deploy (recorder, 12:53 UTC):** sleep **disabled**, window
+`00:00–00:00`, `binary_sensor.kitchen_sleep_window` `off`, screensaver delay **30**, screensaver
+switch **on**. Nothing was changed at the panel after that, so this should still hold.
+
+---
+
 **Refreshed 2026-10-21 evening:** **Phase A (Photos overlay + PIN'd Settings drawer) is
 DEPLOYED on the Pi and verified at the panel by Garrett** (plan Task 12 — §4e).
 **2026-10-22: Task 13 touch test RUN — output-off does not stick** (labwc re-enables the
@@ -77,6 +109,18 @@ before every commit.
 **Stable PREFIX** — immutable, will not move:
 
 ```
+1e95be4 feat(panel): return-home watchdog covers every page, not just two views
+7e8c455 docs: snapshot the live Pi kitchen.yaml before the return-mode deploy
+167de6e feat(panel): Schedule and Lists return to the time view after 2 min idle
+725fb51 docs(cold-open): Phase B Tasks 14-16 built and smoke-tested; Task 17 deploy is next
+9d6c6c0 feat(panel-tools): Sleep section in the settings drawer
+2603dc7 feat(screensaver): sleeping state — plain black during the sleep window
+f5a7d99 feat(sleep): sleep window sensor and 2-minute night wake
+e4e6e4f plan: rewrite Phase B as Tasks 14-17 for "black, not off"
+70974f3 spec §3: add Tests subsection and the night-restart race; close §7's open decision
+efb16d6 spec: Sleep Mode redesigned as "black, not off" (approach B)
+f40449c spec §7: touch test result — output-off does not stick; Phase B paused
+3875ca5 docs(cold-open): Phase A deployed and verified at the panel; Task 13 is next
 6017ef3 docs(cold-open): Tasks 1-11 built; Task 12 deploy is next
 a6e28c1 fix(panel-tools): photos overlay stuck on Loading, reopening after close
 00177e1 feat(panel): place panel-tools-card on the time views; install steps
@@ -130,7 +174,8 @@ SHA, and stamping it is itself a commit, so the loop never converges. Ask
 
 Everything above the tip is frozen: as each close-out commit becomes history, it
 gets folded into the prefix and the tip stays delegated. `70ddfdb` was folded in
-on 2026-09-09 this way, `1bd7db2` on 2026-10-12, and `cbc132a`..`927b774` on 2026-10-21. **Do not "helpfully" stamp
+on 2026-09-09 this way, `1bd7db2` on 2026-10-12, `cbc132a`..`927b774` on 2026-10-21, and
+`3875ca5`..`1e95be4` on 2026-10-22 (the 2026-10-22 close-out commit itself is the tip — ask git). **Do not "helpfully" stamp
 the current tip** — that restarts precisely the loop this note exists to stop.
 
 **2026-10-12 close-out, stated plainly so nobody re-stamps it:** the session's
@@ -143,6 +188,11 @@ calls authoritative. Same for the ahead-count in §1: run the command.
 ---
 
 ## 2. Empirical state
+
+**2026-10-22 morning (Task 17 deploy + watchdog):** re-ran from fresh builds — screensaver-card
+**130**, panel-tools-card **37**, tod-autonav-card **25** (14 + 11 new in `test/return.test.ts`),
+all typecheck clean; `npm run validate:yaml` exit 0. Every deployed `dist/` md5-matched on the Pi.
+Pytest not re-run (no Python changed today).
 
 **2026-10-22 (Tasks 14–16):** screensaver-card **130**, panel-tools-card **37**, tod-autonav **14**
 (all typecheck clean); pytest **53**; `npm run validate:yaml` now **exits 0** (the two kitchen.yaml
@@ -256,8 +306,11 @@ Three dashboard views the panel switches between on fixed clock boundaries:
 3. **`custom:screensaver-card` is on all three time views deliberately.** Its
    activity bridge is what pings HA on touch; without it the defer signal dies on
    whichever view lacks it. It renders nothing unless idle.
-4. **The autonav card is on the three time views ONLY** — never Schedule or
+4. **The autonav CARD is on the three time views ONLY** — never Schedule or
    Lists — and each declares the view it sits on. A mismatch = infinite nav loop.
+   (2026-10-22: the same JS file now ALSO runs a module-level return-home
+   watchdog for every other page — that is separate from the card; see §4f.
+   Do not "fix" the off-time-view gap by placing the card on Schedule/Lists.)
 5. **An unset `input_datetime` reports `timestamp = 0`, not `None`.** Each
    boundary falls back independently (300/660/1110 min) when it reads 0. See §5.
 
@@ -345,9 +398,10 @@ route -n get default | grep gateway     # 192.168.1.1 = home; 10.x = office/VPN
   session stopped mid-conversation. It is blocked on **two user answers**, not on
   the network (see §4d). If Garrett is present, ask those two questions first;
   they take seconds and they unblock the plan. Writing YAML needs home network.
-- **§4e (sleep / settings drawer / photos overlay)** — **Phase A DEPLOYED + verified
-  2026-10-21.** Next: plan **Task 13** (touch test, home network + Garrett at the panel),
-  which gates Phase B Tasks 14–20.
+- **§4e (sleep / settings drawer / photos overlay)** — Phase A verified 2026-10-21; Phase B
+  DEPLOYED 2026-10-22. Next: **Task 17 Step 5** (Garrett at the panel). See START HERE.
+- **§4f (return-home watchdog)** — deployed 2026-10-22, needs a ~2-min panel confirmation.
+  Do it FIRST; it is quicker than Step 5 and Step 5 assumes it behaves.
 
 ⚠️ **Tailscale does not stay up.** It was started on 2026-09-21 and was found
 `stopped` again on 2026-09-24. Starting it needs the existing flags preserved
@@ -521,6 +575,70 @@ step 5 tests). **NEXT: plan Task 14.** At-home items 1–3 below are all DONE.
   helper and the window sensor flips instantly; idle in window → empty black overlay (0 img, no
   clock/gradient); window closes → photos + clock; a click wakes it with timer `0:02:00`.
 - Not yet on the Pi. Task 17 deploys at `screensaver-card.js?v=13`, `panel-tools-card.js?v=2`.
+
+**🟡 Task 17 — Steps 1–4 DONE 2026-10-22 ~08:52–08:55 local; Step 5 NOT STARTED.**
+- Step 1: home net (gateway `192.168.1.254`), VPN off, Pi up.
+- Step 2: Pi `screensaver.yaml` == `6017ef3` → no drift.
+- Step 3: `check_config` clean before the stop window; resources `v=12→13`, `v=1→2`; deployed
+  md5s match local builds. Backups on the Pi, stamp `20261022-0852`:
+  `packages/screensaver.yaml.bak-presleep-*`, `www/{screensaver,panel-tools}-card.js.bak-presleep-*`,
+  `.storage/lovelace_resources.bak-presleep-*`. New on the Pi: `packages/sleep.yaml`.
+  After ~90 s all sleep entities recorded (values in START HERE). Log had only ZHA
+  `MAC_CHANNEL_ACCESS_FAILURE` + bluetooth scanner noise — unrelated, pre-existing.
+- Step 4: kiosk Service Worker/caches cleared, chromium respawned (11 procs).
+- **Step 5 is the next action** — exactly as written in the plan: Sleep section visible, no
+  hint; delay **5**; window **From = now+8 min, To = now+68 min**, Sleep On; photos at ~5 min,
+  black at window start; one tap → `timer.kitchen_inactivity` duration `0:02:00`; black again
+  ~2 min later; then the night-restart race (Step 5.5, fix text is in the plan); then restore
+  delay **30** and Garrett's real window (ask him — not chosen yet).
+- ⚠️ Step 5 interacts with §4f: while testing, stay on a TIME view. On Schedule/Lists/Chores
+  the watchdog will move the panel after 2 min, which is correct but confuses the walkthrough.
+
+---
+
+## 4f. Return-home watchdog — DEPLOYED 2026-10-22, NOT yet confirmed at the panel
+
+**Garrett's ask:** "the screensaver only works from the main dashboard view — all pages should
+revert to the main view after 2 minutes, then that one can go to screensaver images."
+
+**Root cause:** `screensaver-card` and `tod-autonav-card` live only on the three time views.
+"Chores" was NOT a kitchen view — it is the ChoreOps storage dashboard **`/cod-chores`** (also in
+the sidebar: **`/map`**). Dashboards on the Pi: `.storage/lovelace_dashboards` → `map`,
+`cod-chores` (storage) + `kitchen-snapshot` (yaml).
+
+**Arc:** `167de6e` put a `mode: return` autonav card + screensaver card on Schedule and Lists.
+Garrett then reported the panel sat on **Chores** for 15 min — that page has neither card.
+`1e95be4` replaced it: the watchdog now runs at **module level** in `tod-autonav-card.js`
+(Lovelace resources load once and stay loaded across every dashboard/panel, while a card only
+exists on its own view; Map is a one-card panel view, and ChoreOps regenerates its dashboard, so
+card placement can't cover them). `kitchen.yaml` was reverted to its pre-`167de6e` content and
+redeployed (live md5 `e1e995d3…`, Pi backup `backups/kitchen.yaml.bak-20261022-093319`).
+
+**How it works** (`custom_cards/tod-autonav-card/src/tod-autonav-card.ts`, "Return-home watchdog"):
+- Local 120 s `ReturnTimer`, poked by `pointerdown/touchstart/keydown/wheel` on `window` (capture).
+- On expiry: if `hass.user.name === "Panel"` AND path is not `/kitchen-snapshot[/morning|afternoon|evening]`
+  → `navigateTo(/kitchen-snapshot/<sensor.kitchen_time_of_day>)` (root if the sensor is unusable).
+  Always re-arms, so a not-yet-ready `hass` just retries next lap.
+- Away from the time views it also presses `input_button.kitchen_activity` (throttled 5 s), so busy
+  time on Chores still holds off the 30-min screensaver timer.
+- **Scoped to HA user `Panel`** (kiosk; group `system-users`). Phones/laptops log in as
+  `KitchenCom` (admin) and are never moved.
+- **Local timer, deliberately NOT `timer.kitchen_nav_defer`:** the tab tap can render the new page
+  before HA records the activity ping, so the HA timer can read `idle` on arrival and bounce the
+  panel straight back.
+
+**Verify at the panel:** Chores → hands off → back on the time view within ~2 min. Repeat from Lists.
+Then confirm a phone logged in as KitchenCom can sit on Chores > 2 min untouched.
+
+**If it does NOT fire:** (1) stale JS — clear the kiosk Service Worker (Task 17 Step 4 command);
+(2) `document.querySelector("home-assistant").hass.user.name` is not `"Panel"` on the kiosk;
+(3) the resource only loads when a Lovelace dashboard loads — the kiosk boots into
+`/kitchen-snapshot`, so it should be loaded, but a chromium respawn straight onto a non-Lovelace
+URL would not have it. None of these has been observed; they are the suspects in order.
+
+**Rollback:** `www/tod-autonav-card.js` v2 was overwritten without a separate backup; the
+`.bak-prereturn-20261022-0909` copy is the ORIGINAL v1 (pre-watchdog, time-view card only —
+fully working). Restore it and set the resource back to `?v=1` with HA stopped.
 
 **Carry-forward:** kernel logged `mmc0: Card stuck being busy! __mmc_poll_for_busy` at
 2026-10-21 19:37 local (during the HA stop/start). One-off so far; if it recurs, suspect the
@@ -734,6 +852,9 @@ In `/Users/jdehart1/.claude/projects/-Users-jdehart1----Code-DEV-KitchenCOM/memo
 - `calendar-card-only-three-views.md` — only dayGridMonth/dayGridDay/listWeek
 - `choreops-claim-service-vs-button.md` — the SERVICE is rejected in kiosk mode; use the button
 - `concurrent-sessions-branch-hazard.md` — verify the branch before every commit
+- `panel-return-home-watchdog.md` — "Chores" is a separate dashboard; the 2-min return is module-level, scoped to user `Panel` (§4f)
+- `sleep-settings-photos-designed.md` — Phase B status (Task 17 Steps 1–4 done, Step 5 next)
+- `vpn-hides-the-whole-lan.md` — disconnect the GSU VPN before any Pi step
 
 For the off-panel work on this branch (§3b):
 
