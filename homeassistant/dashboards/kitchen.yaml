@@ -2419,6 +2419,17 @@ views:
               # "Meal plan note: Leftovers night" — BOTH shapes appear, so a
               # meal added by voice shows up here with no extra wiring.
               - calendar.grocy_calendar
+          # Back to the current time view after 2 min untouched — the
+          # screensaver lives there. `mode: return`, NOT `view:`; see the card.
+          - type: custom:tod-autonav-card
+            mode: return
+            return_after: 120
+          # Keeps the activity bridge alive here, so time spent on this view
+          # still holds off the 30-min screensaver timer.
+          - type: custom:screensaver-card
+            media_path: photos
+            photo_duration: 10
+            shuffle: true
 
   # ==========================================================================
   # LISTS — groceries + todo, room to grow
@@ -2434,6 +2445,14 @@ views:
           - type: todo-list
             title: Groceries
             entity: todo.groceries
+          # Same pair as Schedule: return home after 2 min, keep the bridge alive.
+          - type: custom:tod-autonav-card
+            mode: return
+            return_after: 120
+          - type: custom:screensaver-card
+            media_path: photos
+            photo_duration: 10
+            shuffle: true
       - type: grid
         cards:
           - type: todo-list

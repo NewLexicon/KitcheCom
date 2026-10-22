@@ -56,6 +56,60 @@ export function navigateTo(path: string): void {
   window.dispatchEvent(new CustomEvent("location-changed", { bubbles: true, composed: true }));
 }
 
+// ---- Return mode -----------------------------------------------------------
+// On a NON-time view (Schedule, Lists) the card sends the panel back to the
+// current time view after a stretch with no touches. The screensaver only
+// lives on the time views, so a panel left on Lists would otherwise never
+// sleep.
+//
+// The countdown is LOCAL, not timer.kitchen_nav_defer: the tap that opens
+// Lists reaches HA as an activity ping in the same instant the view renders,
+// so the HA timer can still read `idle` on arrival and bounce the panel
+// straight back.
+
+export const DEFAULT_RETURN_AFTER_S = 120;
+
+/** Where to go home to. An unusable sensor falls back to the dashboard root
+ * (its first view) — the point is to never strand the panel on Lists. */
+export function returnPath(hass: HassLike | undefined, basePath: string): string {
+  const period = hass?.states?.[TOD_SENSOR]?.state;
+  if (period && (VIEWS as readonly string[]).includes(period)) return `${basePath}/${period}`;
+  return basePath;
+}
+
+export function parseReturnAfter(value: unknown): number {
+  if (value === undefined) return DEFAULT_RETURN_AFTER_S;
+  if (typeof value !== "number" || !(value > 0)) {
+    throw new Error(`tod-autonav-card: "return_after" must be a positive number of seconds (got ${JSON.stringify(value)})`);
+  }
+  return value;
+}
+
+/** Restartable one-shot idle countdown. */
+export class ReturnTimer {
+  private _handle: ReturnType<typeof setTimeout> | undefined;
+
+  constructor(
+    private readonly _ms: number,
+    private readonly _onExpire: () => void,
+  ) {}
+
+  poke(): void {
+    this.stop();
+    this._handle = setTimeout(() => {
+      this._handle = undefined;
+      this._onExpire();
+    }, this._ms);
+  }
+
+  stop(): void {
+    if (this._handle !== undefined) clearTimeout(this._handle);
+    this._handle = undefined;
+  }
+}
+
+const ACTIVITY_EVENTS = ["pointerdown", "touchstart", "keydown", "wheel"] as const;
+
 export class TodAutonavCard extends LitElement {
   static properties = {
     hass: { attribute: false },
@@ -71,8 +125,22 @@ export class TodAutonavCard extends LitElement {
   hass?: HassLike;
   private _view = "";
   private _basePath = "/kitchen-snapshot";
+  private _returnTimer: ReturnTimer | undefined;
+  private readonly _onActivity = (): void => this._returnTimer?.poke();
 
   setConfig(config: Record<string, unknown>): void {
+    if (typeof config.base_path === "string" && config.base_path) {
+      this._basePath = config.base_path;
+    }
+    if (config.mode === "return") {
+      const ms = parseReturnAfter(config.return_after) * 1000;
+      this._returnTimer?.stop();
+      this._returnTimer = new ReturnTimer(ms, () => navigateTo(returnPath(this.hass, this._basePath)));
+      if (this.isConnected) this._returnTimer.poke();
+      return;
+    }
+    this._returnTimer?.stop();
+    this._returnTimer = undefined;
     const view = typeof config.view === "string" ? config.view : "";
     if (!(VIEWS as readonly string[]).includes(view)) {
       throw new Error(
@@ -80,9 +148,22 @@ export class TodAutonavCard extends LitElement {
       );
     }
     this._view = view;
-    if (typeof config.base_path === "string" && config.base_path) {
-      this._basePath = config.base_path;
+  }
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    for (const ev of ACTIVITY_EVENTS) {
+      window.addEventListener(ev, this._onActivity, { capture: true, passive: true });
     }
+    this._returnTimer?.poke();
+  }
+
+  disconnectedCallback(): void {
+    super.disconnectedCallback();
+    for (const ev of ACTIVITY_EVENTS) {
+      window.removeEventListener(ev, this._onActivity, { capture: true });
+    }
+    this._returnTimer?.stop();
   }
 
   // Zero rows in a sections layout.
@@ -96,6 +177,7 @@ export class TodAutonavCard extends LitElement {
 
   updated(changed: PropertyValues): void {
     if (!changed.has("hass")) return;
+    if (this._returnTimer) return; // return mode navigates on its own countdown
     if (!shouldNavigate(this.hass, this._view)) return;
 
     const target = this.hass?.states?.[TOD_SENSOR]?.state;
