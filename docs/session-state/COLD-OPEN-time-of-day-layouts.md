@@ -14,7 +14,7 @@ Both need home network (GSU VPN **off**) + Garrett at the panel. Gate first:
    Chores, leave it, expect the time view within ~2 min; repeat from Lists. Detail: §4f.
 2. **Phase B sleep mode (plan Task 17).** Steps 1–4 DONE today (deploy + cache clear, below).
    **Resume at Task 17 Step 5** — the panel walkthrough — in
-   `/Users/jdehart1/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-10-21-sleep-settings-photos.md`
+   `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-10-21-sleep-settings-photos.md`
    (search `### Task 17`). Step 5 was never started: Garrett diverted to item 1. Then Step 6
    (record + commit). Detail: §4e "Task 17".
 
@@ -38,7 +38,7 @@ DEPLOYED on the Pi and verified at the panel by Garrett** (plan Task 12 — §4e
 ViewSonic ~10 s after `wlopm --off`). Garrett chose **"black, not off" (approach B)**: spec §3
 rewritten + reviewed + approved; plan Phase B rewritten as Tasks 14–17. **Tasks 14–16 BUILT +
 reviewed 2026-10-22** (`f5a7d99`, `2603dc7`, `9d6c6c0`). **Next move: plan Task 17 — deploy Phase B
-and verify at the panel** (`/Users/jdehart1/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-10-21-sleep-settings-photos.md`,
+and verify at the panel** (`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-10-21-sleep-settings-photos.md`,
 search `### Task 17`). Needs home network (VPN off) + Garrett at the panel.
 
 **Refreshed:** 2026-10-12 — a THIRD piece of work is now scoped on this branch:
@@ -365,7 +365,7 @@ heads, so a normal week is under-ordered.
 Re-verify the math in ~15 seconds (passed again 2026-09-24):
 
 ```bash
-cd /Users/jdehart1/___Code_DEV/KitchenCOM      # MUST be repo root
+cd /Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM      # MUST be repo root
 python3 deploy/grocy/tools/fixture-server.py &
 sleep 4
 GROCY_URL=http://127.0.0.1:9285 GROCY_KEY=fake \
@@ -418,7 +418,7 @@ The one item blocked only by where the laptop is. ~2 minutes.
 # key lives in the Pi's secrets.yaml as grocy_api_key
 ssh kitchencom 'sudo grep grocy_api_key /home/garrettdehart/homeassistant/secrets.yaml'
 
-cd /Users/jdehart1/___Code_DEV/KitchenCOM
+cd /Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM
 GROCY_URL=http://192.168.1.234:9283 GROCY_KEY=<key> \
   python3 deploy/grocy/tools/week-shopping-list.py --days 7
 ```
@@ -441,7 +441,7 @@ Garrett has not answered it yet.
 ## 4d. Morning layout rework — DESIGNED, not implemented (2026-10-12)
 
 **Read first (absolute path):**
-`/Users/jdehart1/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-12-morning-layout-rework-design.md`
+`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-12-morning-layout-rework-design.md`
 
 Spec committed as `1bd7db2`. **No code written, no YAML touched.** Brainstorming
 reached the design-approved stage; the next step in the
@@ -481,7 +481,7 @@ at the panel to judge tile fit at half-width.
 ## 4e. Sleep Mode, PIN'd Settings drawer, Photos overlay — DESIGNED (2026-10-21)
 
 **Read first (absolute path):**
-`/Users/jdehart1/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-21-sleep-settings-photos-design.md`
+`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-21-sleep-settings-photos-design.md`
 
 Spec committed as `927b774`. **No code, no YAML.** Borrowed from a commercial family
 display Garrett saw elsewhere (photo was a HEIC in ~/Downloads — not kept). One new
@@ -500,7 +500,7 @@ BACK after `wlopm --on`? If not, Sleep Mode can't ship as designed. Also run
 (2) user spec review (brainstorming hard gate), (3) `superpowers:writing-plans`.
 
 **Spec APPROVED 2026-10-21. Plan:**
-`/Users/jdehart1/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-10-21-sleep-settings-photos.md`
+`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-10-21-sleep-settings-photos.md`
 (20 tasks: Phase A 1–12 photos + PIN'd drawer; Task 13 touch-test gate; Phase B 14–20 sleep).
 
 **✅ Tasks 1–11 BUILT 2026-10-21** (`4c04905`..`a6e28c1`, subagent-driven, each batch
@@ -549,7 +549,7 @@ on closes AND re-locks the drawer). Dev rig's view times read 00:00 — no resto
   (`/config/home-assistant_v2.db`, `states` ⋈ `states_meta`) via `docker exec … python3`.
 
 **✅ Task 13 RUN 2026-10-22 — Phase B (Tasks 14–20) CANNOT ship as written.** Full result in
-spec §7 "Result" (`/Users/jdehart1/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-21-sleep-settings-photos-design.md`):
+spec §7 "Result" (`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-21-sleep-settings-photos-design.md`):
 `wlopm --off` holds ~9.5 s, then the ViewSonic hotplugs (2 drm uevents) and **labwc** turns the
 output back on — proven with kanshi killed. Touch survives (step 6 PASS); steps 3–4 inconclusive.
 Re-asserting off would flash every ~10 s. kanshi was restarted as ONE process (boot had two
@@ -691,9 +691,9 @@ should switch on its own within ~60s. Restore the value afterward — or clear a
 three back to unset, which is equally correct (§5).
 
 **Absolute paths:**
-- Plan: `/Users/jdehart1/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-09-08-time-of-day-layouts.md`
-- Spec: `/Users/jdehart1/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-09-08-time-of-day-layouts-design.md`
-- Live snapshot: `/Users/jdehart1/___Code_DEV/KitchenCOM/docs/pi-snapshots/kitchen.yaml.live-20260908-1331`
+- Plan: `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-09-08-time-of-day-layouts.md`
+- Spec: `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-09-08-time-of-day-layouts-design.md`
+- Live snapshot: `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/pi-snapshots/kitchen.yaml.live-20260908-1331`
 
 ---
 
@@ -714,7 +714,7 @@ three back to unset, which is equally correct (§5).
 > values, `232bd77`/`249ec9b` accent extractions, `fc95d8c` Mist light theme +
 > switch. What that means: **Phase 1 (extract) is largely done and the switch
 > exists.** For which of the 10 tasks remain, read
-> `/Users/jdehart1/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-09-10-light-mode.md`
+> `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-09-10-light-mode.md`
 > rather than re-deriving scope. The four-decisions table below is still
 > accurate and still locked.
 >
@@ -722,7 +722,7 @@ three back to unset, which is equally correct (§5).
 > hand-pick warning, the trough inversion) are still the useful part.
 
 **Read first (absolute path):**
-`/Users/jdehart1/___Code_DEV/KitchenCOM/docs/session-state/2026-09-09-light-mode-step1-findings.md`
+`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/session-state/2026-09-09-light-mode-step1-findings.md`
 
 That file is the complete Step-1 context exploration. **Everything below is a
 summary of it — read it, don't work from this section alone.**
@@ -840,7 +840,7 @@ tagging, not writing.
 
 ## 6. Memory entries that apply
 
-In `/Users/jdehart1/.claude/projects/-Users-jdehart1----Code-DEV-KitchenCOM/memory/`:
+In `/Users/jdehart1/.claude/projects/-Users-jdehart1-GSU-Dropbox-Dropbox-Jonathan-DeHart-Garrett----Code-DEV-KitchenCOM/memory/`:
 
 - `panel-view-switching-is-browser-side.md` — why this feature is a card, and the five facts above
 - `pi-unreachable-from-office.md` — check your own network before suspecting the Pi

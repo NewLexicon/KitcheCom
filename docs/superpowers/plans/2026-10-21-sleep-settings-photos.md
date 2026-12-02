@@ -2704,12 +2704,12 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 ### Task 17: Deploy Phase B and verify at the panel — NEEDS HOME NETWORK + GARRETT AT THE PANEL
 
-- [ ] **Step 1: Network gate**
+- [x] **Step 1: Network gate**
 
 Ask Garrett to disconnect the GSU VPN (memory `vpn-hides-the-whole-lan.md`), then:
 `nc -z -G 6 192.168.1.234 22 && echo "PI UP" || echo "PI DOWN"`. If down, stop.
 
-- [ ] **Step 2: Drift check**
+- [x] **Step 2: Drift check**
 
 The Pi's `screensaver.yaml` should be exactly Phase A's (`6017ef3`):
 
@@ -2721,7 +2721,7 @@ ssh kitchencom 'cat /home/garrettdehart/homeassistant/packages/screensaver.yaml'
 
 On drift, stop and reconcile before copying anything.
 
-- [ ] **Step 3: Deploy, in one HA stop window**
+- [x] **Step 3: Deploy, in one HA stop window**
 
 `.storage/lovelace_resources` may only be edited with HA stopped. Check the current versions
 first: `ssh kitchencom 'sudo grep -o "[a-z-]*card.js?v=[0-9]*" /home/garrettdehart/homeassistant/.storage/lovelace_resources'`
@@ -2769,7 +2769,7 @@ ssh kitchencom 'sudo docker exec -i homeassistant python3 - binary_sensor.kitche
 
 Expected: md5s match; all three entities recorded; the window sensor `off` (sleep starts disabled).
 
-- [ ] **Step 4: Clear the kiosk's Service Worker** (memory `kiosk-service-worker-serves-stale-js.md`)
+- [x] **Step 4: Clear the kiosk's Service Worker** (memory `kiosk-service-worker-serves-stale-js.md`)
 
 ```bash
 ssh kitchencom 'pkill chromium; sleep 3
@@ -2778,7 +2778,7 @@ sudo -u garrettdehart rm -rf "$P/Service Worker" "$P/Cache" "$P/Code Cache" /hom
 sleep 15; echo "chromium procs: $(pgrep -c chromium)"'
 ```
 
-- [ ] **Step 5: Panel check, with Garrett**
+- [x] **Step 5: Panel check, with Garrett**
 
 1. ⚙ → 0510: the Sleep section is there, no hint (the screensaver switch is on). Photos/theme/
    delay still work (Phase A regression).
