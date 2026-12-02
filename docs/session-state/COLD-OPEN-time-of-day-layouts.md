@@ -50,9 +50,15 @@ claim (`reference/ChoreOps-main/custom_components/choreops/managers/reward_manag
 the rewards meanwhile, approve those claims instead (doing both double-charges). No Pi API token
 on the Mac. Memory: `approve-reward-without-claim.md`.
 
-**④ Next move: the Morning layout rework (§4d)** — designed, no YAML. Two answers owed by
-Garrett (which points number; where the Perspective quote card goes), then `writing-plans`.
-Spec: `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-12-morning-layout-rework-design.md`.
+**④ Next move: EXECUTE the Morning layout rework plan (§4d)** — plan written 2026-12-02, **not
+implemented, awaiting Garrett's go**:
+`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-12-02-morning-layout-rework.md`
+(start at Task 1). Both spec decisions are answered: **current balance** in the headers;
+**Perspective dropped from Morning**. The plan's build script and test were dry-run on a scratch
+copy (6 tests pass, Afternoon→EOF byte-identical); nothing in `kitchen.yaml` has changed, and the
+live Pi file still equals the repo copy (md5 `e1e995d3…`). Needs home network + Garrett at the
+panel for Task 4. Spec:
+`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-12-morning-layout-rework-design.md`.
 The Skylight photos Garrett re-shared 2026-12-02 (`~/Downloads/IMG_3694–3703.HEIC`) are the
 reference; IMG_3697 (per-person task columns, avatar + done-count) is the closest to the rework.
 

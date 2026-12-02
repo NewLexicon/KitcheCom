@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-12
 **Branch:** `feat/time-of-day-layouts`
-**Status:** design agreed in brainstorming; two decisions still open (§7)
+**Status:** design agreed; both §7 decisions answered 2026-12-02. Plan: `docs/superpowers/plans/2026-12-02-morning-layout-rework.md` — NOT yet implemented.
 
 ---
 
@@ -106,7 +106,7 @@ Only two things about the tiles change:
 | Reminders | Col 2 | Bottom band |
 | Morning Chores heading | Col 3 | Dropped — headers name the kids |
 | Kid banners (32px) | Col 3 | Replaced by the new headers |
-| Perspective (quote) | Col 3 bottom | **Open — see §7** |
+| Perspective (quote) | Col 3 bottom | **Dropped from Morning** (stays on Evening) — decided 2026-12-02 |
 | `screensaver-card` | Col 1 | Unchanged, stays on this view |
 | `tod-autonav-card` | Col 1 | Unchanged, stays on this view |
 
@@ -133,15 +133,17 @@ switch. Removing either silently breaks idle/wake or auto-navigation.
 
 ## 7. Open decisions
 
-Both change the YAML and neither should be guessed:
+Both are now decided (2026-12-02); nothing is open.
 
-1. **Which points number?**
+1. **Which points number?** — **DECIDED 2026-12-02 (Garrett): current balance.**
+   Morning will therefore differ from Afternoon, which shows lifetime earned.
    - *Current balance* — what they can actually spend; drops when rewards are
      claimed. Recommended: it is the number that motivates.
    - *Lifetime earned* (`point_stat_points_earned_all_time`) — what the
      Afternoon view already shows; only ever goes up, so the two screens agree.
 
-2. **Where does Perspective go?** Drop it from Morning (it is a
+2. **Where does Perspective go?** — **DECIDED 2026-12-02 (Garrett): dropped from
+   Morning; it stays on Evening.** Options were: drop it from Morning (it is a
    calm-reflection card and still lives on Evening), add it as a fourth card in
    the bottom band, or tuck it under Reminders.
 
