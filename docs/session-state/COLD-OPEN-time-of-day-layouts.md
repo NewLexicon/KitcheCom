@@ -1,5 +1,63 @@
 # COLD OPEN — `feat/time-of-day-layouts`
 
+## ▶ START HERE — 2026-12-02 (read first; the 2026-10-22 block below is now history)
+
+**① THE REPO MOVED. The only copy is now in Dropbox:**
+`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM`
+- `/Users/jdehart1/___Code_DEV` **no longer exists** (vanished mid-session 2026-12-02 ~09:10; not
+  done by Claude). Any doc, memory or command still naming that path is stale — this file's
+  paths were rewritten; older session-state docs/plans/specs were deliberately left as history.
+- The Dropbox copy was at the 2026-10-22 state. The one newer commit (`cb4005b`, 2026-12-01,
+  doc-only reward note) was lost with the local folder; its content is re-created in ③ below.
+- Repaired 2026-12-02: `git worktree repair` (all 6 worktrees now resolve — `git worktree list`);
+  memory copied to
+  `/Users/jdehart1/.claude/projects/-Users-jdehart1-GSU-Dropbox-Dropbox-Jonathan-DeHart-Garrett----Code-DEV-KitchenCOM/memory/`
+  (the old `-Users-jdehart1----Code-DEV-KitchenCOM` dir still exists and is now a stale twin);
+  `npm ci` + build + tests re-run in all four `custom_cards/*` (130 / 37 / 25 / 114 passing).
+- Rebuilt `screensaver-card`, `panel-tools-card`, `tod-autonav-card` and `packages/sleep.yaml`,
+  `packages/screensaver.yaml` are **byte-identical (md5) to what the Pi runs**. `shopping-card.js`
+  differs from the Pi's — not investigated (it belongs to the grocy work, not this branch).
+- ⚠ **Git inside Dropbox:** sync can produce conflict copies (a sibling
+  `_Graphics (Unicode Encoding Conflict)` folder already exists). Push often; run
+  `git fsck` + `git status` if anything looks odd. Branch is pushed — check with
+  `git rev-list --left-right --count origin/feat/time-of-day-layouts...HEAD` (tip: `git log --oneline -1`;
+  deliberately not frozen here).
+
+**② Sleep mode (plan Task 17 Step 5) and the return-home watchdog are VERIFIED at the panel,
+2026-12-02, by Garrett.**
+- Window start 09:02: photos → plain black, untouched. ✔
+- Tap wakes the dashboard; ~2 min later black again. ✔
+- Night-restart race: `docker restart homeassistant` at 09:05 inside the window → timer came back
+  `"duration": "0:02:00"`, finished 09:07:36, `input_boolean.kitchen_idle` → `on`.
+  **No race; the `wait_template` fix in the plan is NOT needed.** ✔
+- Watchdog: Chores (`/cod-chores`) left untouched ~2 min → panel went black. Black only exists on
+  the time views (Chores has no screensaver card), so the return happened. Not separately
+  observed: the landing view after a wake-tap, the Lists case, and a KitchenCom phone staying put.
+- **STILL OPEN — one panel action:** the live sleep window is a leftover TEST window
+  (`09:02 → 10:02`, Sleep on; origin unknown, predates the 2026-11-30 Pi reboot), so the panel
+  goes black every morning. Garrett must set the real window in ⚙ (PIN 0510). Read it back:
+  `ssh kitchencom 'sudo docker exec -i homeassistant python3 - input_datetime.kitchen_sleep_start input_datetime.kitchen_sleep_end input_boolean.kitchen_sleep_enabled' < deploy/tools/ha-recorder-state.py`
+  Then tick plan Task 17 Step 6 and note the window here.
+
+**③ Reward cash-outs — NOT done (household errand, carried from 2026-12-01).**
+Rowan 250 pts, Wystan 100 pts to be deducted. Verified 2026-12-01 from the Pi's
+`.storage/choreops/choreops_data_01KXV33Q540SYEF1KFM54DCEDJ`: no pending claims (every
+`pending_count` 0), balances Rowan **453**, Wystan **167**. `approve_reward` grants without a
+claim (`reference/ChoreOps-main/custom_components/choreops/managers/reward_manager.py:401`; Pi is
+1.0.7). Rewards are 10/50/100/200, so Rowan = `Cash Out ($20)` + `Cash Out ($5)`, Wystan =
+`Cash Out ($10)`. Run in HA Developer Tools → Actions as **KitchenCom** (not Panel):
+`http://192.168.1.234:8123/developer-tools/action`. Re-read balances first; if the kids tapped
+the rewards meanwhile, approve those claims instead (doing both double-charges). No Pi API token
+on the Mac. Memory: `approve-reward-without-claim.md`.
+
+**④ Next move: the Morning layout rework (§4d)** — designed, no YAML. Two answers owed by
+Garrett (which points number; where the Perspective quote card goes), then `writing-plans`.
+Spec: `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-12-morning-layout-rework-design.md`.
+The Skylight photos Garrett re-shared 2026-12-02 (`~/Downloads/IMG_3694–3703.HEIC`) are the
+reference; IMG_3697 (per-person task columns, avatar + done-count) is the closest to the rework.
+
+---
+
 ## ▶ START HERE (refreshed 2026-10-22 ~09:40)
 
 **Two things are DEPLOYED on the Pi but NOT yet confirmed by a human at the panel.**
