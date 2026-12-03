@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-12
 **Branch:** `feat/time-of-day-layouts`
-**Status:** design agreed; both §7 decisions answered 2026-12-02. Plan: `docs/superpowers/plans/2026-12-02-morning-layout-rework.md` — NOT yet implemented.
+**Status:** BUILT + DEPLOYED 2026-12-02 (plan `docs/superpowers/plans/2026-12-02-morning-layout-rework.md`); panel check by Garrett still pending. Both §7 decisions answered 2026-12-02.
 
 ---
 

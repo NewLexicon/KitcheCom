@@ -41,7 +41,7 @@ The build script is a throwaway — it lives in `/tmp/kc-morning/`, is not commi
 
 **Files:** none changed.
 
-- [ ] **Step 1: Network + drift check**
+- [x] **Step 1: Network + drift check**
 
 ```bash
 cd "/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM"
@@ -56,7 +56,7 @@ Expected: `PI UP`, and both hashes `e1e995d3c4610c3162b9268fa3caa024`.
 
 If the Pi's hash differs: **stop.** Someone edited the live file. Run `deploy/deploy-dashboard.sh --pull`, review `git diff -- homeassistant/dashboards/kitchen.yaml`, commit it, and re-derive the line ranges in Task 3's script before continuing.
 
-- [ ] **Step 2: Record the baseline** (the baseline file is gitignored and stale after the 2026-12-02 move to Dropbox)
+- [x] **Step 2: Record the baseline** (the baseline file is gitignored and stale after the 2026-12-02 move to Dropbox)
 
 ```bash
 deploy/deploy-dashboard.sh --adopt
@@ -71,7 +71,7 @@ Expected: `baseline recorded: e1e995d3c4610c3162b9268fa3caa024`. Safe here only 
 **Files:**
 - Create: `deploy/test_morning_layout.py`
 
-- [ ] **Step 1: Write the test**
+- [x] **Step 1: Write the test**
 
 ```python
 """Structural guard for the Morning view of kitchen.yaml (spec 2026-10-12).
@@ -156,13 +156,13 @@ def test_other_views_are_byte_identical():
     assert hashlib.sha256(tail.encode("utf-8")).hexdigest() == TAIL_SHA256
 ```
 
-- [ ] **Step 2: Run it and confirm it fails for the right reasons**
+- [x] **Step 2: Run it and confirm it fails for the right reasons**
 
 Run: `python3 -m pytest deploy/test_morning_layout.py -q`
 
 Expected: **4 failed, 2 passed.** The two that pass now are `test_invisible_cards_survive_exactly_once` and `test_other_views_are_byte_identical` (both are already true and must stay true). The four failures are the layout, the headers, the tile sections, and the dropped cards.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git branch --show-current
@@ -189,7 +189,7 @@ The script keeps old lines 1–12 and 411–end untouched, and reassembles Morni
 | 77–82 | Reminders heading + todo list | Section 5 |
 | 87–112, 243–264, 395–410 | "Morning Chores" heading, the two 32px banners, Perspective | **dropped** |
 
-- [ ] **Step 1: Write the build script**
+- [x] **Step 1: Write the build script**
 
 Save as `/tmp/kc-morning/build_morning.py` (`mkdir -p /tmp/kc-morning` first):
 
@@ -321,7 +321,7 @@ open(path, "w", encoding="utf-8").write(out)
 print(f"rewrote {path}: {len(L)} -> {len(out.splitlines())} lines")
 ```
 
-- [ ] **Step 2: Run it**
+- [x] **Step 2: Run it**
 
 ```bash
 cd "/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM"
@@ -333,7 +333,7 @@ Expected: `rewrote homeassistant/dashboards/kitchen.yaml: 2441 -> 2470 lines`, t
 
 A `REFUSING:` or `AssertionError` means the input is not the file the plan was written against — go back to Task 1, do not edit the script's checks away.
 
-- [ ] **Step 3: Tests and lint**
+- [x] **Step 3: Tests and lint**
 
 ```bash
 python3 -m pytest deploy/test_morning_layout.py -q     # expect: 6 passed
@@ -341,7 +341,7 @@ npm run validate:yaml                                  # expect: exit 0
 git diff --stat                                        # expect: only kitchen.yaml
 ```
 
-- [ ] **Step 4: Read the diff once**
+- [x] **Step 4: Read the diff once**
 
 ```bash
 git diff -- homeassistant/dashboards/kitchen.yaml | head -150
@@ -349,7 +349,7 @@ git diff -- homeassistant/dashboards/kitchen.yaml | head -150
 
 Check by eye: `max_columns: 4`; two `column_span: 2` kid sections each opening with a `custom:button-card` on `sensor.<kid>_choreops_points`; nothing below `  - title: Afternoon` appears in the diff.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git branch --show-current
@@ -364,7 +364,7 @@ git commit -m "feat(panel): Morning as two bands - kid chore columns with name +
 **Files:**
 - Modify (only if tuning is needed): `homeassistant/dashboards/kitchen.yaml`
 
-- [ ] **Step 1: Deploy**
+- [x] **Step 1: Deploy**
 
 ```bash
 cd "/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM"
@@ -374,7 +374,7 @@ deploy/deploy-dashboard.sh             # expect: backup path, "check_config pass
 
 Note the `Pi backup:` path it prints — that is the rollback file. The script also writes `docs/pi-snapshots/kitchen.yaml.live-<stamp>`; commit that with Step 4.
 
-- [ ] **Step 2: Show it on the panel**
+- [x] **Step 2: Show it on the panel**
 
 The kiosk only shows Morning between 05:00 and 11:00. Outside those hours, Garrett taps the **Morning** tab (the auto-nav will move the panel back to the current time view after a few minutes of no touch — re-tap as needed). To force a reload: `ssh kitchencom 'pkill -f chromium'` (the supervisor respawns it in ~15 s).
 

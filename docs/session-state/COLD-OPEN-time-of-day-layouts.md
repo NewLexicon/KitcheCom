@@ -1,18 +1,26 @@
 # COLD OPEN — `feat/time-of-day-layouts`
 
-## ▶ START HERE — 2026-12-02 (read first; the 2026-10-22 block below is now history)
+## ▶ START HERE — refreshed 2026-12-03 (read first; the 2026-10-22 block below is now history)
 
-**① THE REPO MOVED. The only copy is now in Dropbox:**
+**▶ FIRST ACTION: the Morning layout rework is DEPLOYED but NOT yet seen by Garrett — do the
+panel check in ④.** Open the session from the Dropbox folder (①), not the local one.
+
+**① WORK FROM THE DROPBOX COPY — Garrett's instruction, 2026-12-03:**
 `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM`
-- `/Users/jdehart1/___Code_DEV` **no longer exists** (vanished mid-session 2026-12-02 ~09:10; not
-  done by Claude). Any doc, memory or command still naming that path is stale — this file's
-  paths were rewritten; older session-state docs/plans/specs were deliberately left as history.
-- The Dropbox copy was at the 2026-10-22 state. The one newer commit (`cb4005b`, 2026-12-01,
-  doc-only reward note) was lost with the local folder; its content is re-created in ③ below.
+- **A second, STALE copy exists at `/Users/jdehart1/___Code_DEV/KitchenCOM`.** That folder
+  vanished 2026-12-02 ~09:10 and reappeared later the same day with its old contents (neither
+  done by Claude). Its tip is `cb4005b` (2026-12-01), which is **not on GitHub and conflicts with
+  origin** — never commit or push from it. It holds nothing the Dropbox copy lacks (its one unique
+  commit is the reward note, re-created in ③). Garrett may delete it. A session started there
+  will have its shell snap back to it: `cd` to the Dropbox path in every command.
+- Any doc, memory or command naming `/Users/jdehart1/___Code_DEV/...` means the stale copy — this
+  file's paths were rewritten; older session-state docs/plans/specs were left as history.
+- The Dropbox copy started 2026-12-02 at the 2026-10-22 state and now carries all of that day's work.
 - Repaired 2026-12-02: `git worktree repair` (all 6 worktrees now resolve — `git worktree list`);
   memory copied to
   `/Users/jdehart1/.claude/projects/-Users-jdehart1-GSU-Dropbox-Dropbox-Jonathan-DeHart-Garrett----Code-DEV-KitchenCOM/memory/`
-  (the old `-Users-jdehart1----Code-DEV-KitchenCOM` dir still exists and is now a stale twin);
+  (the old `-Users-jdehart1----Code-DEV-KitchenCOM` dir still exists — a twin that sessions started
+  from the local path still read; both were kept in step through 2026-12-03);
   `npm ci` + build + tests re-run in all four `custom_cards/*` (130 / 37 / 25 / 114 passing).
 - Rebuilt `screensaver-card`, `panel-tools-card`, `tod-autonav-card` and `packages/sleep.yaml`,
   `packages/screensaver.yaml` are **byte-identical (md5) to what the Pi runs**. `shopping-card.js`
@@ -34,15 +42,19 @@
   the time views (Chores has no screensaver card), so the return happened. Not separately
   observed: the landing view after a wake-tap, the Lists case, and a KitchenCom phone staying put.
 - **STILL OPEN — one panel action:** the live sleep window is a leftover TEST window
-  (`09:02 → 10:02`, Sleep on; origin unknown, predates the 2026-11-30 Pi reboot), so the panel
-  goes black every morning. Garrett must set the real window in ⚙ (PIN 0510). Read it back:
-  `ssh kitchencom 'sudo docker exec -i homeassistant python3 - input_datetime.kitchen_sleep_start input_datetime.kitchen_sleep_end input_boolean.kitchen_sleep_enabled' < deploy/tools/ha-recorder-state.py`
-  Then tick plan Task 17 Step 6 and note the window here.
+  (`09:02 → 10:02`, Sleep on; origin unknown), so the panel goes black every morning 9:02–10:02.
+  Re-read 2026-12-03: unchanged. The screensaver delay is also still a test value:
+  `input_number.kitchen_screensaver_minutes` = **5** (older notes saying 30 are wrong — 30 is only
+  the timer's default attribute). Garrett sets both in ⚙ (PIN 0510). Read back:
+  `ssh kitchencom 'sudo docker exec -i homeassistant python3 - input_datetime.kitchen_sleep_start input_datetime.kitchen_sleep_end input_boolean.kitchen_sleep_enabled input_number.kitchen_screensaver_minutes' < deploy/tools/ha-recorder-state.py`
+  Then tick plan Task 17 Step 6
+  (`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-10-21-sleep-settings-photos.md`) and note the values here.
 
 **③ Reward cash-outs — NOT done (household errand, carried from 2026-12-01).**
 Rowan 250 pts, Wystan 100 pts to be deducted. Verified 2026-12-01 from the Pi's
 `.storage/choreops/choreops_data_01KXV33Q540SYEF1KFM54DCEDJ`: no pending claims (every
-`pending_count` 0), balances Rowan **453**, Wystan **167**. `approve_reward` grants without a
+`pending_count` 0), balances then Rowan **453**, Wystan **167**; by 2026-12-03 they had earned up to
+Rowan **463**, Wystan **177** (still no deduction). `approve_reward` grants without a
 claim (`reference/ChoreOps-main/custom_components/choreops/managers/reward_manager.py:401`; Pi is
 1.0.7). Rewards are 10/50/100/200, so Rowan = `Cash Out ($20)` + `Cash Out ($5)`, Wystan =
 `Cash Out ($10)`. Run in HA Developer Tools → Actions as **KitchenCom** (not Panel):
@@ -50,15 +62,28 @@ claim (`reference/ChoreOps-main/custom_components/choreops/managers/reward_manag
 the rewards meanwhile, approve those claims instead (doing both double-charges). No Pi API token
 on the Mac. Memory: `approve-reward-without-claim.md`.
 
-**④ Next move: EXECUTE the Morning layout rework plan (§4d)** — plan written 2026-12-02, **not
-implemented, awaiting Garrett's go**:
+**④ Morning layout rework (§4d): BUILT + DEPLOYED 2026-12-02 09:55 — panel check NOT done.**
+Plan Tasks 1–3 done, Task 4 Steps 1–2 done; **resume at Task 4 Step 3** (the walk-through with
+Garrett), then Step 4 tuning, Task 5 record:
 `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-12-02-morning-layout-rework.md`
-(start at Task 1). Both spec decisions are answered: **current balance** in the headers;
-**Perspective dropped from Morning**. The plan's build script and test were dry-run on a scratch
-copy (6 tests pass, Afternoon→EOF byte-identical); nothing in `kitchen.yaml` has changed, and the
-live Pi file still equals the repo copy (md5 `e1e995d3…`). Needs home network + Garrett at the
-panel for Task 4. Spec:
-`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-12-morning-layout-rework-design.md`.
+- What is live: Morning on a 4-column grid; Rowan + Wystan columns on top (`column_span: 2` each)
+  under a 72px header (name 36px left, **current balance** 40px right); Today (span 2, calendar
+  `rows: 6`), Weather, Reminders beneath; Perspective and the 32px banners gone from Morning.
+  Chore tiles moved byte-for-byte (tap → `button.press` on `claim_button_eid`).
+- Verified by machine only: `python3 -m pytest deploy/test_morning_layout.py -q` → 6 passed;
+  `npm run validate:yaml` exit 0; Pi `check_config` passed; live md5 == repo md5
+  `776f6ea6ce1f8a5e05ba31ee00782c41` (`deploy/deploy-dashboard.sh --check` → in sync).
+- **Unknown until a human looks:** whether the two bands actually form at the panel's width,
+  header legibility, tile proportions, whether the bottom band fits without scrolling, and a real
+  tap-to-claim. The kiosk shows Morning only 05:00–11:00 (otherwise tap the Morning tab). The plan's
+  Task 4 Step 4 table maps each symptom to the one value to change.
+- Rollback: `ssh kitchencom "cp /home/garrettdehart/homeassistant/backups/kitchen.yaml.bak-20261202-095539 /home/garrettdehart/homeassistant/dashboards/kitchen.yaml"`,
+  then `git revert` the commit titled `feat(panel): Morning as two bands…` and
+  `deploy/deploy-dashboard.sh --adopt`. Pre-deploy snapshot: `docs/pi-snapshots/kitchen.yaml.live-20261202-095539`.
+- Spec: `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-12-morning-layout-rework-design.md`
+  (deviation: name colour uses the existing `--kc-chore-fg`, not a new `--kc-accent-name`).
+- Memory (in the dir named in ①): `morning-layout-rework-decided.md`, `repo-moved-to-dropbox.md`,
+  `kitchen-yaml-contested-file.md`, `choreops-claim-service-vs-button.md`.
 The Skylight photos Garrett re-shared 2026-12-02 (`~/Downloads/IMG_3694–3703.HEIC`) are the
 reference; IMG_3697 (per-person task columns, avatar + done-count) is the closest to the rework.
 
@@ -502,7 +527,7 @@ Garrett has not answered it yet.
 
 ---
 
-## 4d. Morning layout rework — DESIGNED, not implemented (2026-10-12)
+## 4d. Morning layout rework — DEPLOYED 2026-12-02, panel check pending (see START HERE ④)
 
 **Read first (absolute path):**
 `/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/specs/2026-10-12-morning-layout-rework-design.md`
