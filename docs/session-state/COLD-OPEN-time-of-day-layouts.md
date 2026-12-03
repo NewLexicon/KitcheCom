@@ -50,6 +50,17 @@ panel check in ④.** Open the session from the Dropbox folder (①), not the lo
   Then tick plan Task 17 Step 6
   (`/Users/jdehart1/GSU Dropbox Dropbox/Jonathan DeHart/Garrett/___Code_DEV/KitchenCOM/docs/superpowers/plans/2026-10-21-sleep-settings-photos.md`) and note the values here.
 
+- **FOUND 2026-12-03 11:52 — the panel is pinned to Evening all day.** Live boundaries read
+  Morning `06:30`, Afternoon `10:30`, Evening **`04:30`** (AM — almost certainly meant 16:30).
+  With Evening at 04:30, `now >= evening or now < morning` in
+  `homeassistant/packages/time_of_day.yaml` is true at every minute, so
+  `sensor.kitchen_time_of_day` has read `evening` since at least the 2026-12-02 09:05 restart and
+  autonav returns the panel to Evening 90 s after any touch. Not a code bug; nothing changed by
+  Claude (no API token on the Mac). Garrett fixes it in ⚙ → Evening starts. Read back: add
+  `input_datetime.kitchen_morning_start input_datetime.kitchen_afternoon_start input_datetime.kitchen_evening_start sensor.kitchen_time_of_day`
+  to the command above. **This blocks the ④ walk-through** — Morning will not hold on screen
+  for more than 90 s untouched until it is fixed (and outside the Morning window it never holds).
+
 **③ Reward cash-outs — NOT done (household errand, carried from 2026-12-01).**
 Rowan 250 pts, Wystan 100 pts to be deducted. Verified 2026-12-01 from the Pi's
 `.storage/choreops/choreops_data_01KXV33Q540SYEF1KFM54DCEDJ`: no pending claims (every
